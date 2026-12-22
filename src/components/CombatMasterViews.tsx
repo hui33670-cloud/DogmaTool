@@ -12,7 +12,7 @@ import type {
 import { calcEnemyDps } from "../utils/formulas";
 import { buildUniqueId, duplicateRowItem, mergeFilteredRows } from "../utils/tableHelpers";
 import { DataGrid, type GridColumn } from "./DataGrid";
-import { TraitsPicker } from "./TraitsPicker";
+import { ALL_TRAITS, TraitsPicker } from "./TraitsPicker";
 
 const ATTACK_TYPE_OPTIONS: { value: AttackType; label: string }[] = [
   { value: "Single", label: "단일" },
@@ -35,7 +35,14 @@ export function EnemiesView({
   onRestoreBackup: (fileName: string) => Promise<void>;
 }) {
   const [selectedId, setSelectedId] = useState(rows[0]?.enemyId ?? "");
-  const selected = rows.find((r) => r.enemyId === selectedId) ?? rows[0];
+  const [traitFilter, setTraitFilter] = useState<string>("ALL");
+  const displayedRows =
+    traitFilter === "ALL"
+      ? rows
+      : traitFilter === "Baseline"
+      ? rows.filter((r) => !r.traits || r.traits.length === 0)
+      : rows.filter((r) => r.traits?.includes(traitFilter as (typeof ALL_TRAITS)[number]["key"]));
+  const selected = displayedRows.find((r) => r.enemyId === selectedId) ?? rows.find((r) => r.enemyId === selectedId) ?? displayedRows[0] ?? rows[0];
 
   const columns: GridColumn<EnemyRow>[] = [
     {
@@ -77,16 +84,53 @@ export function EnemiesView({
   };
 
   return (
-    <div className="split-layout">
+    <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+      <div className="trait-chips" style={{ alignItems: "center", padding: "6px 10px", background: "var(--surface)", borderRadius: 8, border: "1px solid var(--border)" }}>
+        <span style={{ fontSize: 11, color: "var(--text-muted)", marginRight: 6, fontWeight: 600 }}>특성 필터:</span>
+        <button
+          type="button"
+          className={`trait-chip ${traitFilter === "ALL" ? "on" : ""}`}
+          onClick={() => setTraitFilter("ALL")}
+        >
+          전체 ({rows.length})
+        </button>
+        <button
+          type="button"
+          className={`trait-chip ${traitFilter === "Baseline" ? "on" : ""}`}
+          onClick={() => setTraitFilter("Baseline")}
+        >
+          일반 ({rows.filter((r) => !r.traits || r.traits.length === 0).length})
+        </button>
+        {ALL_TRAITS.map((t) => {
+          const count = rows.filter((r) => r.traits?.includes(t.key)).length;
+          return (
+            <button
+              key={t.key}
+              type="button"
+              className={`trait-chip trait-${t.key.toLowerCase()} ${traitFilter === t.key ? "on" : ""}`}
+              onClick={() => setTraitFilter(t.key)}
+            >
+              {t.label} ({count})
+            </button>
+          );
+        })}
+      </div>
+      <div className="split-layout">
       <DataGrid
         tableName="enemies"
-        rows={rows}
+        rows={displayedRows}
         originalRows={originalRows}
         columns={columns}
         getRowId={(r) => r.enemyId}
         selectedRowId={selected?.enemyId}
         onSelectRow={(r) => setSelectedId(r.enemyId)}
-        onChangeRows={onChange}
+        onChangeRows={(nextDisplayed) => {
+          onChange(
+            traitFilter === "ALL"
+              ? nextDisplayed
+              : mergeFilteredRows(rows, displayedRows, nextDisplayed, (r) => r.enemyId)
+          );
+        }}
         onRestoreBackup={onRestoreBackup}
         idFieldKey="enemyId"
         searchText={(r) => `${r.enemyId} ${r.enemyName} ${r.roleTag} ${r.specialAbilityTag}`}
@@ -212,6 +256,7 @@ export function EnemiesView({
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

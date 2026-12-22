@@ -520,6 +520,42 @@ table.grid tbody tr.selected-row td.sticky-action-col {
   font-weight: 700;
 }
 
+.trait-chip.trait-overclock.on {
+  border-color: #ff5a26;
+  background: rgba(255, 90, 38, 0.24);
+  color: #ffb899;
+}
+
+.trait-chip.trait-orbit.on {
+  border-color: #2cc8ff;
+  background: rgba(44, 200, 255, 0.22);
+  color: #bae6fd;
+}
+
+.trait-chip.trait-phantom.on {
+  border-color: #a855f7;
+  background: rgba(168, 85, 247, 0.24);
+  color: #e9d5ff;
+}
+
+.trait-chip.trait-chrome.on {
+  border-color: #cbd5e1;
+  background: rgba(203, 213, 225, 0.22);
+  color: #f8fafc;
+}
+
+.trait-chip.trait-quantum.on {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.24);
+  color: #bfdbfe;
+}
+
+.trait-chip.trait-nano.on {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.22);
+  color: #bbf7d0;
+}
+
 .form-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

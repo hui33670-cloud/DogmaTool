@@ -6,3 +6,8 @@
 - **[ADD]** Added fallback folder upload (`webkitdirectory`) and per-table/save JSON download export, plus local `dogma_save.json` file picker (`showOpenFilePicker` / `showSaveFilePicker`) while preserving unknown JSON properties.
 - **[ADD]** Added client-side pre-save validation (`validator.ts`) blocking duplicate/empty IDs, invalid/NaN numbers, and cross-table errors with red row/cell highlights in `DataGrid`.
 - **[ADD]** Configured GitHub Pages static build (`vite.config.ts` with `base: "./"`) and automated workflow (`.github/workflows/deploy-pages.yml`).
+
+## 2026-12-21 (V53)
+- Added 6-Trait signature color styling (`Overclock`, `Orbit`, `Phantom`, `Chrome`, `Quantum`, `Nano`) to `TraitsPicker` chips.
+- Added Trait filter bar to `EnemiesView` so all 23 enemies can be filtered by Trait at a glance.
+- Synced with Unity V53 `DataTables/static/` (`16` allies, `23` enemies, `377` trait-themed Act 1–5 stage waves, `23` gacha entries).
